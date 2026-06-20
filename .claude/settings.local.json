@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mkdir -p \"/Users/w.t.price/7 segment/bitbang_test\")"
+    ],
+    "additionalDirectories": [
+      "/Users/w.t.price/7 segment"
+    ]
+  }
+}
