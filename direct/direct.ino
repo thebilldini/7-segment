@@ -9,10 +9,10 @@
 // Serial commands (9600 baud):  s = start / pause    r = reset
 
 const int SEG_PINS[4][7] = {
-  {A5,  A6,  A7,  A8,  A9,  A10, A11},
-  {23,  22,  21,  20,  19,  18,  17 },
-  {26,  27,  28,  29,  30,  31,  33 },
-  {46,  48,  49,  50,  51,  52,  53 },
+  {A11,  A6,  A7,  A8,  A9,  A10, A5},
+  {17,  22,  21,  20,  19,  18,  23 },
+  {33,  27,  28,  29,  30,  31,  26 },
+  {53,  49,  48,  50,  51,  52,  46 },
 };
 
 // Segments in order: a, b, c, d, e, f, g
@@ -54,8 +54,10 @@ void setup() {
     for (int s = 0; s < 7; s++)
       pinMode(SEG_PINS[d][s], OUTPUT);
 
+  endTimeMs = millis() + remainingMs;
+  running = true;
   showTime(remainingMs);
-  Serial.println("5-minute countdown.  s=start/pause  r=reset");
+  Serial.println("5-minute countdown started automatically.  s=start/pause  r=reset");
 }
 
 void loop() {
@@ -72,9 +74,10 @@ void loop() {
         Serial.println("Running.");
       }
     } else if (c == 'r' || c == 'R') {
-      running = false;
       remainingMs = TOTAL_MS;
-      Serial.println("Reset.");
+      endTimeMs = millis() + remainingMs;
+      running = true;
+      Serial.println("Reset. Running.");
     }
   }
 
